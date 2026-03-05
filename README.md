@@ -83,7 +83,7 @@ It includes:
 
 If you deploy this project (GitHub Pages, Netlify, Vercel), add your links and images below:
 
-- Live Demo: `https://your-demo-url-here`
+- Live Demo: `https://calculator-afrith-15.vercel.app/`
 - Screenshot (Main UI): `assets/screenshot-main.png`
 - Screenshot (Scientific): `assets/screenshot-scientific.png`
 
