@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sb-overlay" id="sb-overlay" onclick="closeSB()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-hdr">
+    <div class="sb-title">⚡ Calculator</div>
+    <button class="sb-close" onclick="closeSB()">✕</button>
+  </div>
+  <div class="sb-tabs">
+    <button class="sb-tab active" onclick="switchSBTab('history',this)">⏱ History</button>
+    <button class="sb-tab" onclick="switchSBTab('quickref',this)">📐 Formulas</button>
+  </div>
+  <div class="sb-body">
+
+    <!-- HISTORY -->
+    <div class="sb-panel active" id="sb-history">
+      <div class="hist-top">
+        <span class="hist-count" id="hist-count">0 entries</span>
+        <button class="clr-btn" onclick="clearHistory()">Clear All</button>
+      </div>
+      <div class="h-list" id="h-list">
+        <div class="h-empty"><span class="wave">🌊</span>No calculations yet.<br>Start computing!</div>
+      </div>
+    </div>
+
+    <!-- QUICK REF -->
+    <div class="sb-panel" id="sb-quickref">
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">∞</span> Mathematical Constants</div>
+        <div class="qr-grid">
+          <div class="qr-card"><div class="qr-sym">π</div><div class="qr-info"><div class="qr-name">Pi</div><div class="qr-val">3.14159265</div></div></div>
+          <div class="qr-card"><div class="qr-sym">e</div><div class="qr-info"><div class="qr-name">Euler's No.</div><div class="qr-val">2.71828182</div></div></div>
+          <div class="qr-card"><div class="qr-sym">φ</div><div class="qr-info"><div class="qr-name">Golden Ratio</div><div class="qr-val">1.61803398</div></div></div>
+          <div class="qr-card"><div class="qr-sym">√2</div><div class="qr-info"><div class="qr-name">Root 2</div><div class="qr-val">1.41421356</div></div></div>
+          <div class="qr-card"><div class="qr-sym">√3</div><div class="qr-info"><div class="qr-name">Root 3</div><div class="qr-val">1.73205080</div></div></div>
+          <div class="qr-card"><div class="qr-sym">γ</div><div class="qr-info"><div class="qr-name">Euler-Mach.</div><div class="qr-val">0.57721566</div></div></div>
+          <div class="qr-card"><div class="qr-sym">c</div><div class="qr-info"><div class="qr-name">Speed of Light</div><div class="qr-val">3×10⁸ m/s</div></div></div>
+          <div class="qr-card"><div class="qr-sym">g</div><div class="qr-info"><div class="qr-name">Gravity</div><div class="qr-val">9.80665 m/s²</div></div></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">⭕</span> Geometry</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">Circle Area</span><span class="qr-rv">π × r²</span></div>
+          <div class="qr-row"><span class="qr-rn">Circle Perimeter</span><span class="qr-rv">2 × π × r</span></div>
+          <div class="qr-row"><span class="qr-rn">Sphere Volume</span><span class="qr-rv">(4/3) × π × r³</span></div>
+          <div class="qr-row"><span class="qr-rn">Sphere Surface</span><span class="qr-rv">4 × π × r²</span></div>
+          <div class="qr-row"><span class="qr-rn">Cylinder Vol.</span><span class="qr-rv">π × r² × h</span></div>
+          <div class="qr-row"><span class="qr-rn">Cone Volume</span><span class="qr-rv">(1/3) × π × r² × h</span></div>
+          <div class="qr-row"><span class="qr-rn">Triangle Area</span><span class="qr-rv">(base × h) / 2</span></div>
+          <div class="qr-row"><span class="qr-rn">Pythagorean</span><span class="qr-rv">a² + b² = c²</span></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">📐</span> Trigonometry</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">sin²θ + cos²θ</span><span class="qr-rv">= 1</span></div>
+          <div class="qr-row"><span class="qr-rn">tan θ</span><span class="qr-rv">= sin θ / cos θ</span></div>
+          <div class="qr-row"><span class="qr-rn">sin(2θ)</span><span class="qr-rv">= 2 sin θ cos θ</span></div>
+          <div class="qr-row"><span class="qr-rn">cos(2θ)</span><span class="qr-rv">= cos²θ − sin²θ</span></div>
+          <div class="qr-row"><span class="qr-rn">sin(A±B)</span><span class="qr-rv">sinA cosB ± cosA sinB</span></div>
+          <div class="qr-row"><span class="qr-rn">Law of Cosines</span><span class="qr-rv">c² = a²+b²−2ab cosC</span></div>
+          <div class="qr-row"><span class="qr-rn">Law of Sines</span><span class="qr-rv">a/sinA = b/sinB = c/sinC</span></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">📈</span> Algebra & Series</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">Quadratic Formula</span><span class="qr-rv">−b ± √(b²−4ac) / 2a</span></div>
+          <div class="qr-row"><span class="qr-rn">Binomial</span><span class="qr-rv">(a+b)² = a²+2ab+b²</span></div>
+          <div class="qr-row"><span class="qr-rn">Diff of Squares</span><span class="qr-rv">a²−b² = (a+b)(a−b)</span></div>
+          <div class="qr-row"><span class="qr-rn">Sum 1 to n</span><span class="qr-rv">n(n+1)/2</span></div>
+          <div class="qr-row"><span class="qr-rn">Sum of Squares</span><span class="qr-rv">n(n+1)(2n+1)/6</span></div>
+          <div class="qr-row"><span class="qr-rn">Geometric Series</span><span class="qr-rv">a(1−rⁿ)/(1−r)</span></div>
+          <div class="qr-row"><span class="qr-rn">Exponent Rule</span><span class="qr-rv">aᵐ × aⁿ = aᵐ⁺ⁿ</span></div>
+          <div class="qr-row"><span class="qr-rn">Log Rule</span><span class="qr-rv">log(ab) = logA + logB</span></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">💰</span> Finance & Stats</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">Compound Interest</span><span class="qr-rv">P(1 + r/n)^(nt)</span></div>
+          <div class="qr-row"><span class="qr-rn">Simple Interest</span><span class="qr-rv">P × r × t</span></div>
+          <div class="qr-row"><span class="qr-rn">Present Value</span><span class="qr-rv">FV / (1+r)^n</span></div>
+          <div class="qr-row"><span class="qr-rn">CAGR</span><span class="qr-rv">(End/Start)^(1/n) − 1</span></div>
+          <div class="qr-row"><span class="qr-rn">Mean</span><span class="qr-rv">Σx / n</span></div>
+          <div class="qr-row"><span class="qr-rn">Std Deviation</span><span class="qr-rv">√(Σ(x−μ)²/n)</span></div>
+          <div class="qr-row"><span class="qr-rn">Permutation</span><span class="qr-rv">n! / (n−r)!</span></div>
+          <div class="qr-row"><span class="qr-rn">Combination</span><span class="qr-rv">n! / r!(n−r)!</span></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">⚡</span> Physics</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">Newton's 2nd Law</span><span class="qr-rv">F = m × a</span></div>
+          <div class="qr-row"><span class="qr-rn">Kinetic Energy</span><span class="qr-rv">½ × m × v²</span></div>
+          <div class="qr-row"><span class="qr-rn">Potential Energy</span><span class="qr-rv">m × g × h</span></div>
+          <div class="qr-row"><span class="qr-rn">Ohm's Law</span><span class="qr-rv">V = I × R</span></div>
+          <div class="qr-row"><span class="qr-rn">Power</span><span class="qr-rv">P = V × I</span></div>
+          <div class="qr-row"><span class="qr-rn">Wave Speed</span><span class="qr-rv">v = f × λ</span></div>
+          <div class="qr-row"><span class="qr-rn">Pressure</span><span class="qr-rv">P = F / A</span></div>
+          <div class="qr-row"><span class="qr-rn">Density</span><span class="qr-rv">ρ = m / V</span></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">🏥</span> Health & BMI</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">BMI</span><span class="qr-rv">kg / m²</span></div>
+          <div class="qr-row"><span class="qr-rn" style="color:#60a5fa">Underweight</span><span class="qr-rv">BMI &lt; 18.5</span></div>
+          <div class="qr-row"><span class="qr-rn" style="color:#34d399">Normal</span><span class="qr-rv">18.5 – 24.9</span></div>
+          <div class="qr-row"><span class="qr-rn" style="color:#fbbf24">Overweight</span><span class="qr-rv">25 – 29.9</span></div>
+          <div class="qr-row"><span class="qr-rn" style="color:#f97272">Obese</span><span class="qr-rv">BMI ≥ 30</span></div>
+          <div class="qr-row"><span class="qr-rn">BMR (Male)</span><span class="qr-rv">10w+6.25h−5a+5</span></div>
+          <div class="qr-row"><span class="qr-rn">BMR (Female)</span><span class="qr-rv">10w+6.25h−5a−161</span></div>
+        </div>
+      </div>
+
+      <div class="qr-sec">
+        <div class="qr-sec-title"><span class="qr-icon">📏</span> Unit Conversions</div>
+        <div class="qr-rows">
+          <div class="qr-row"><span class="qr-rn">1 inch</span><span class="qr-rv">= 2.54 cm</span></div>
+          <div class="qr-row"><span class="qr-rn">1 mile</span><span class="qr-rv">= 1.60934 km</span></div>
+          <div class="qr-row"><span class="qr-rn">1 kg</span><span class="qr-rv">= 2.20462 lbs</span></div>
+          <div class="qr-row"><span class="qr-rn">1 litre</span><span class="qr-rv">= 0.264172 gallons</span></div>
+          <div class="qr-row"><span class="qr-rn">°C to °F</span><span class="qr-rv">(°C × 9/5) + 32</span></div>
+          <div class="qr-row"><span class="qr-rn">°F to °C</span><span class="qr-rv">(°F − 32) × 5/9</span></div>
+          <div class="qr-row"><span class="qr-rn">1 acre</span><span class="qr-rv">= 4046.86 m²</span></div>
+          <div class="qr-row"><span class="qr-rn">1 horsepower</span><span class="qr-rv">= 745.7 watts</span></div>
+        </div>
+      </div>
+
+    </div><!-- /sb-quickref -->
+  </div><!-- /sb-body -->
+</div><!-- /sidebar -->
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <line x1="8" y1="8" x2="10" y2="8"/>
+        <line x1="14" y1="8" x2="16" y2="8"/>
+        <line x1="8" y1="12" x2="10" y2="12"/>
+        <line x1="14" y1="12" x2="16" y2="12"/>
+        <line x1="8" y1="16" x2="10" y2="16"/>
+        <line x1="12" y1="14" x2="12" y2="18"/>
+        <line x1="10" y1="16" x2="14" y2="16"/>
+      </svg>
+    </div>
+    Calculator
+  </div>
+  <div class="hdr-right">
+    <div class="theme-pill" onclick="toggleTheme()">
+      <span id="t-icon">🌙</span>
+      <span id="t-lbl">Dark</span>
+      <div class="ttrack"><div class="tthumb"></div></div>
+    </div>
+    <button class="menu-btn" onclick="openSB()">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      Menu
+    </button>
+  </div>
+</header>
+
+<!-- APP -->
+<div class="app">
+  <div class="ctabs" id="ctabs">
+    <button class="ctab active" onclick="switchTab('std',this)">Standard</button>
+    <button class="ctab" onclick="switchTab('sci',this)">Scientific</button>
+    <button class="ctab" onclick="switchTab('bmi',this)">BMI</button>
+    <button class="ctab" onclick="switchTab('wt',this)">Weight</button>
+    <button class="ctab" onclick="switchTab('curr',this)">Currency</button>
+  </div>
+
+  <div class="panel">
+
+    <!-- STANDARD -->
+    <div class="tc active" id="tc-std">
+      <div class="disp">
+        <div class="disp-mode">STANDARD</div>
+        <div class="disp-expr" id="std-expr"></div>
+        <div class="disp-val" id="std-val">0</div>
+      </div>
+      <div class="bgrid">
+        <button class="btn clr" onclick="sAC()" data-key="Escape">AC</button>
+        <button class="btn teal" onclick="sSign()">+/−</button>
+        <button class="btn teal" onclick="sPct()">%</button>
+        <button class="btn op" onclick="sOp('/')">÷</button>
+
+        <button class="btn" onclick="sNum('7')" data-key="7">7</button>
+        <button class="btn" onclick="sNum('8')" data-key="8">8</button>
+        <button class="btn" onclick="sNum('9')" data-key="9">9</button>
+        <button class="btn op" onclick="sOp('*')">×</button>
+
+        <button class="btn" onclick="sNum('4')" data-key="4">4</button>
+        <button class="btn" onclick="sNum('5')" data-key="5">5</button>
+        <button class="btn" onclick="sNum('6')" data-key="6">6</button>
+        <button class="btn op" onclick="sOp('-')">−</button>
+
+        <button class="btn" onclick="sNum('1')" data-key="1">1</button>
+        <button class="btn" onclick="sNum('2')" data-key="2">2</button>
+        <button class="btn" onclick="sNum('3')" data-key="3">3</button>
+        <button class="btn op" onclick="sOp('+')">+</button>
+
+        <button class="btn s2" onclick="sNum('0')" data-key="0">0</button>
+        <button class="btn" onclick="sNum('.')" data-key=".">.</button>
+        <button class="btn eq" onclick="sEq()" data-key="Enter">=</button>
+        <button class="btn clr" style="font-size:20px" onclick="sBk()" data-key="Backspace">⌫</button>
+      </div>
+    </div>
+
+    <!-- SCIENTIFIC -->
+    <div class="tc" id="tc-sci">
+      <div class="disp">
+        <div class="disp-mode" id="sci-mode-lbl">SCI · DEG</div>
+        <div class="disp-expr" id="sci-expr"></div>
+        <div class="disp-val" id="sci-val">0</div>
+      </div>
+
+      <div class="sci-wrap">
+        <!-- top controls -->
+        <div class="sci-top-row">
+          <div class="sci-mode-grp">
+            <button class="mode-chip active" id="sci-deg" onclick="setAng('deg')">DEG</button>
+            <button class="mode-chip" id="sci-rad" onclick="setAng('rad')">RAD</button>
+            <button class="mode-chip" id="sci-inv-btn" onclick="toggleInv()">INV</button>
+          </div>
+          <div class="sci-mem-grp">
+            <button class="mem-btn" onclick="sciMemStore()" title="Memory Store">MS</button>
+            <button class="mem-btn" onclick="sciMemRecall()" title="Memory Recall">MR</button>
+            <button class="mem-btn" onclick="sciMemAdd()" title="Memory Add">M+</button>
+            <button class="mem-btn" onclick="sciMemClear()" title="Memory Clear">MC</button>
+          </div>
+        </div>
+
+        <!-- function grid -->
+        <div class="sci-fgrid" id="sci-fgrid">
+          <!-- row 1 -->
+          <button class="sfn" id="fn-sin" onclick="sciFn('sin')">sin</button>
+          <button class="sfn" id="fn-cos" onclick="sciFn('cos')">cos</button>
+          <button class="sfn" id="fn-tan" onclick="sciFn('tan')">tan</button>
+          <button class="sfn" id="fn-log" onclick="sciFn('log')">log</button>
+          <button class="sfn" id="fn-ln"  onclick="sciFn('ln')">ln</button>
+          <!-- row 2 -->
+          <button class="sfn" id="fn-asin" onclick="sciFn('asin')">sin⁻¹</button>
+          <button class="sfn" id="fn-acos" onclick="sciFn('acos')">cos⁻¹</button>
+          <button class="sfn" id="fn-atan" onclick="sciFn('atan')">tan⁻¹</button>
+          <button class="sfn" id="fn-log2" onclick="sciFn('log2')">log₂</button>
+          <button class="sfn" id="fn-exp" onclick="sciFn('exp')">eˣ</button>
+          <!-- row 3 -->
+          <button class="sfn" onclick="sciFn('sqrt')">√x</button>
+          <button class="sfn" onclick="sciFn('cbrt')">∛x</button>
+          <button class="sfn" onclick="sciRaw('^2')">x²</button>
+          <button class="sfn" onclick="sciRaw('^3')">x³</button>
+          <button class="sfn" onclick="sciRaw('^')">xʸ</button>
+          <!-- row 4 -->
+          <button class="sfn" onclick="sciFn('inv')">1/x</button>
+          <button class="sfn" onclick="sciFn('abs')">|x|</button>
+          <button class="sfn" onclick="sciFn('fact')">n!</button>
+          <button class="sfn" onclick="sciFn('pi')">π</button>
+          <button class="sfn" onclick="sciFn('euler')">e</button>
+          <!-- row 5 -->
+          <button class="sfn" onclick="sciRaw('(')">( </button>
+          <button class="sfn" onclick="sciRaw(')')"> )</button>
+          <button class="sfn" onclick="sciFn('floor')">⌊x⌋</button>
+          <button class="sfn" onclick="sciFn('ceil')">⌈x⌉</button>
+          <button class="sfn" onclick="sciFn('round')">rnd</button>
+        </div>
+
+        <!-- numpad -->
+        <div class="sci-ngrid">
+          <button class="btn clr" onclick="sciAC()">AC</button>
+          <button class="btn teal" onclick="sciSign()">+/−</button>
+          <button class="btn teal" onclick="sciPct()">%</button>
+          <button class="btn op" onclick="sciOp('/')">÷</button>
+
+          <button class="btn" onclick="sciNum('7')">7</button>
+          <button class="btn" onclick="sciNum('8')">8</button>
+          <button class="btn" onclick="sciNum('9')">9</button>
+          <button class="btn op" onclick="sciOp('*')">×</button>
+
+          <button class="btn" onclick="sciNum('4')">4</button>
+          <button class="btn" onclick="sciNum('5')">5</button>
+          <button class="btn" onclick="sciNum('6')">6</button>
+          <button class="btn op" onclick="sciOp('-')">−</button>
+
+          <button class="btn" onclick="sciNum('1')">1</button>
+          <button class="btn" onclick="sciNum('2')">2</button>
+          <button class="btn" onclick="sciNum('3')">3</button>
+          <button class="btn op" onclick="sciOp('+')">+</button>
+
+          <button class="btn s2" onclick="sciNum('0')">0</button>
+          <button class="btn" onclick="sciNum('.')">.</button>
+          <button class="btn eq" onclick="sciEq()">=</button>
+          <button class="btn clr" style="font-size:20px" onclick="sciBk()">⌫</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BMI -->
+    <div class="tc" id="tc-bmi">
+      <div class="conv-lbl">Body Mass Index</div>
+      <div class="sci-mode-grp" style="margin-bottom:14px;gap:5px;">
+        <button class="mode-chip active" id="bmi-m" onclick="setBmiUnit('metric')">Metric kg/cm</button>
+        <button class="mode-chip" id="bmi-i" onclick="setBmiUnit('imperial')">Imperial lb/in</button>
+      </div>
+      <div class="irow">
+        <div>
+          <div class="conv-lbl" id="bmi-wlbl">Weight (kg)</div>
+          <div class="iwrap"><input class="conv-in" id="bmi-w" type="number" placeholder="70" min="1" onkeydown="if(event.key==='Enter')calcBMI()"><span class="ibadge" id="bmi-wb">kg</span></div>
+        </div>
+        <div>
+          <div class="conv-lbl" id="bmi-hlbl">Height (cm)</div>
+          <div class="iwrap"><input class="conv-in" id="bmi-h" type="number" placeholder="170" min="1" onkeydown="if(event.key==='Enter')calcBMI()"><span class="ibadge" id="bmi-hb">cm</span></div>
+        </div>
+      </div>
+      <div class="irow">
+        <div>
+          <div class="conv-lbl">Age</div>
+          <div class="iwrap"><input class="conv-in" id="bmi-age" type="number" placeholder="25" min="1" max="120" onkeydown="if(event.key==='Enter')calcBMI()"><span class="ibadge">yr</span></div>
+        </div>
+        <div>
+          <div class="conv-lbl">Gender</div>
+          <select class="conv-sel" id="bmi-gen" style="width:100%;padding:11px 10px;" onkeydown="if(event.key==='Enter')calcBMI()">
+            <option value="male">Male</option><option value="female">Female</option>
+          </select>
+        </div>
+      </div>
+      <button class="conv-go" onclick="calcBMI()">Calculate BMI →</button>
+      <!-- inline mini result -->
+      <div id="bmi-inline" style="display:none;margin-top:12px;" class="res-box">
+        <div class="rl">BMI Score</div>
+        <div class="rv" id="bmi-is">—</div>
+        <div class="bmi-bar-wrap"><div class="bmi-bar" id="bmi-ib"></div></div>
+        <div class="bmi-tick"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span></div>
+        <div id="bmi-icat"></div>
+      </div>
+    </div>
+
+    <!-- WEIGHT -->
+    <div class="tc" id="tc-wt">
+      <div class="conv-lbl">Weight Converter</div>
+      <div class="conv-row">
+        <input class="conv-in" id="wt-v" type="number" placeholder="Value" oninput="convWt()" onkeydown="if(event.key==='Enter')convWt()">
+        <select class="conv-sel" id="wt-from" onchange="convWt()">
+          <option value="kg">kg</option><option value="g">g</option><option value="lb">lb</option>
+          <option value="oz">oz</option><option value="mg">mg</option><option value="t">tonne</option>
+          <option value="st">stone</option><option value="ct">carat</option>
+        </select>
+        <div class="sw-btn" onclick="swapWt()">⇄</div>
+        <select class="conv-sel" id="wt-to" onchange="convWt()">
+          <option value="lb" selected>lb</option><option value="kg">kg</option><option value="g">g</option>
+          <option value="oz">oz</option><option value="mg">mg</option><option value="t">tonne</option>
+          <option value="st">stone</option><option value="ct">carat</option>
+        </select>
+      </div>
+      <div class="res-box"><div class="rl">Result</div><div class="rv" id="wt-r">—</div></div>
+      <div style="margin-top:14px;"><div class="conv-lbl">All Units</div><div class="mgrid" id="wt-all"></div></div>
+    </div>
+
+    <!-- CURRENCY -->
+    <div class="tc" id="tc-curr">
+      <div class="live-badge"><div class="ldot"></div>Reference rates · USD base</div>
+      <div class="conv-lbl">Amount</div>
+      <input class="conv-in" id="curr-amt" type="number" placeholder="100" value="100" oninput="convCurr()" onkeydown="if(event.key==='Enter')convCurr()" style="margin-bottom:10px;">
+      <div style="display:flex;gap:9px;align-items:flex-end;margin-bottom:9px;">
+        <div class="conv-col"><div class="conv-lbl">From</div><select class="conv-sel" id="curr-from" style="width:100%" onchange="convCurr()"></select></div>
+        <div class="sw-btn" style="margin-bottom:1px;" onclick="swapCurr()">⇄</div>
+        <div class="conv-col"><div class="conv-lbl">To</div><select class="conv-sel" id="curr-to" style="width:100%" onchange="convCurr()"></select></div>
+      </div>
+      <div class="res-box">
+        <div class="rl">Converted Amount</div>
+        <div class="rv" id="curr-r">—</div>
+        <div id="curr-rate" class="rate-chip">Rate: —</div>
+      </div>
+      <div style="margin-top:12px;"><div class="conv-lbl">Quick Compare</div><div class="mgrid" id="curr-multi"></div></div>
+    </div>
+
+  </div><!-- /panel -->
+</div><!-- /app -->
+
+<!-- BMI POPUP -->
+<div class="pop-ov" id="bmi-pop">
+  <div class="pop-box">
+    <button class="pop-close" onclick="closePop()">✕</button>
+    <div class="pop-title">📊 BMI Analysis</div>
+    <div class="pop-score-row">
+      <div id="pop-num" class="pop-num">—</div>
+      <div>
+        <div id="pop-badge"></div>
+        <div style="font-size:11px;color:var(--t3);font-weight:700;margin-top:4px;">BMI Score</div>
+      </div>
+    </div>
+    <div class="bmi-bar-wrap"><div class="bmi-bar" id="pop-bar"></div></div>
+    <div class="bmi-tick" style="margin-bottom:12px;"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span></div>
+
+    <div class="pop-stats">
+      <div class="pop-stat"><div class="pop-stat-l">BMR</div><div class="pop-stat-v" id="pop-bmr">—</div></div>
+      <div class="pop-stat"><div class="pop-stat-l">Ideal Weight</div><div class="pop-stat-v" id="pop-ideal">—</div></div>
+      <div class="pop-stat"><div class="pop-stat-l">TDEE Sedentary</div><div class="pop-stat-v" id="pop-tdee1">—</div></div>
+      <div class="pop-stat"><div class="pop-stat-l">TDEE Active</div><div class="pop-stat-v" id="pop-tdee2">—</div></div>
+      <div class="pop-stat"><div class="pop-stat-l">TDEE Very Active</div><div class="pop-stat-v" id="pop-tdee3">—</div></div>
+      <div class="pop-stat"><div class="pop-stat-l">Body Water Est.</div><div class="pop-stat-v" id="pop-water">—</div></div>
+    </div>
+
+    <div class="pop-desc">
+      <div class="pop-desc-title">What this means</div>
+      <div class="pop-desc-text" id="pop-desc-text">—</div>
+    </div>
+
+    <div class="pop-tips" id="pop-tips"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
